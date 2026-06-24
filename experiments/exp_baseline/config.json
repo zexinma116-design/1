@@ -1,0 +1,23 @@
+{
+  "data": {
+    "raw_path": "./data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv",
+    "processed_path": "./data/processed/baseline_data.npy",
+    "test_size": 0.2,
+    "batch_size": 32
+  },
+  "model": {
+    "name": "LogisticRegressionModel",
+    "input_dim": 30,
+    "num_classes": 2,
+    "n_clusters": 3
+  },
+  "training": {
+    "learning_rate": 0.01,
+    "epochs": 20,
+    "random_seed": 42,
+    "use_smote": false
+  },
+  "logging": {
+    "log_dir": "./experiments/exp_baseline"
+  }
+}
