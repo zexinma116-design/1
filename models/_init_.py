@@ -8,7 +8,7 @@ from .base_model import BaseModel
 
 # 从具体的实现文件导入你的模型类
 # 如果你使用的是 MLP 模型实现：
-from .churn_model import ChurnMLP
+from models.churn_model import ChurnMLP
 
 # 如果你后续增加了其他模型（如 CNN），也在这里添加导出
 # from .cnn_model import ChurnCNN
