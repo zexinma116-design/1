@@ -1,0 +1,27 @@
+{
+  "data": {
+    "raw_path": "./data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv",
+    "processed_path": "./data/processed/improved_data.npy",
+    "test_size": 0.2,
+    "batch_size": 64
+  },
+  "model": {
+    "name": "XGBoostModel",
+    "params": {
+      "max_depth": 6,
+      "n_estimators": 200
+    },
+    "input_dim": 31,
+    "num_classes": 2,
+    "n_clusters": 5
+  },
+  "training": {
+    "learning_rate": 0.005,
+    "epochs": 100,
+    "random_seed": 42,
+    "use_smote": true
+  },
+  "logging": {
+    "log_dir": "./experiments/exp_xgboost_smote"
+  }
+}

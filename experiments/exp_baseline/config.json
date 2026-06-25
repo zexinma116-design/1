@@ -7,7 +7,7 @@
   },
   "model": {
     "name": "LogisticRegressionModel",
-    "input_dim": 30,
+    "input_dim": 31,
     "num_classes": 2,
     "n_clusters": 3
   },

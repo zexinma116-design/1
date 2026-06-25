@@ -1,0 +1,24 @@
+# 进阶配置：XGBoost模型 + SMOTE 处理不平衡
+data:
+  raw_path: "./data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+  processed_path: "./data/processed/improved_data.npy"
+  test_size: 0.2
+  batch_size: 64              # 调整 Batch Size 以优化训练
+
+model:
+  name: "XGBoostModel"        # 切换为高性能集成学习算法 [3]
+  params:                     # 增加模型特定超参数
+    max_depth: 6
+    n_estimators: 200
+  input_dim: 45
+  num_classes: 2
+  n_clusters: 5               # 尝试更细致的客户细分方案
+
+training:
+  learning_rate: 0.005        # 调低学习率以获得更精细的收敛
+  epochs: 100
+  random_seed: 42
+  use_smote: true            # 开启 SMOTE 解决 1:14 的类别不平衡问题 [3, 7]
+
+logging:
+  log_dir: "./experiments/exp_xgboost_smote" # 指向不同的实验记录文件夹

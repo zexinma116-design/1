@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 import torch
 from typing import Dict
 import json
@@ -33,4 +31,3 @@ def get_parameter_number(model: torch.nn.Module) -> Dict[str, int]:
 def select_device() -> torch.device:
     """自动选择运行设备 (GPU 或 CPU)"""
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
->>>>>>> Stashed changes
