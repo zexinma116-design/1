@@ -1,10 +1,9 @@
+from models.base_model import BaseModel
 import torch
 import torch.nn as nn
-from abc import ABC, abstractmethod
-from models.base_model import BaseModel
 
 class ChurnMLP(BaseModel):
-
+    """用于流失预测的多层感知机 [7]"""
     def __init__(self, config):
         super().__init__(config)
         self.net = nn.Sequential(
@@ -15,6 +14,5 @@ class ChurnMLP(BaseModel):
             nn.ReLU(),
             nn.Linear(32, config['model']['num_classes'])
         )
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x):
         return self.net(x)
