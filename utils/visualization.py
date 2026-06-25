@@ -2,7 +2,8 @@ import os
 import sys
 import yaml
 import torch
-import numpy as np
+import pandas as pd
+from utils.data_utils import preprocess_telco_data
 import matplotlib.pyplot as plt
 import shap
 from sklearn.metrics import roc_curve, auc
@@ -60,16 +61,15 @@ if __name__ == "__main__":
     # 1. 加载数据
     _, X_test, _, y_test = prepare_loaders(config)
 
-    # 2. 加载纠正后的模型
+    # 加载原始 CSV 并执行与训练时完全一致的预处理 [2, 3]
+    raw_df = pd.read_csv(config['data']['raw_path'])
+    df_processed = preprocess_telco_data(raw_df)  # [1]
+
+    # 移除目标列 'Churn'，剩下的列名就是模型输入的特征名称 [1, 3]
+    feature_names = df_processed.drop('Churn', axis=1).columns.tolist()
     model = ChurnMLP.load('./models/best_model.pth')
-
-    # 3. 生成产出
-    os.makedirs('./docs', exist_ok=True)
-    feature_names = [f"Feature_{i}" for i in range(X_test.shape[1])] # 获取列数
-
-    print("正在计算 SHAP 值...")
+    print(f"正在使用 {len(feature_names)} 个业务特征生成 SHAP 图...")
     plot_shap_importance(model, X_test, feature_names)
-
     print("正在生成 ROC 曲线...")
     with torch.no_grad():
         probs = torch.softmax(model(torch.tensor(X_test).float()), dim=1)[:, 1].numpy()
